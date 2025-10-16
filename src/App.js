@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 import Header from "./components/Header";
 import FoodOptions from "./components/Foodoptions";
 import GroceryOptions from "../src/components/Groceryoptions.js";
+import DineOptions from "./components/Dineoptions.js";
 
 function App() {
   return (
@@ -10,6 +11,7 @@ function App() {
       <Header></Header>
       <FoodOptions></FoodOptions>
       <GroceryOptions></GroceryOptions>
+      <DineOptions></DineOptions>
     </>
   );
 }
