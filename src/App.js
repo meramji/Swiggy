@@ -4,6 +4,7 @@ import Header from "./components/Header";
 import FoodOptions from "./components/Foodoptions";
 import GroceryOptions from "../src/components/Groceryoptions.js";
 import DineOptions from "./components/Dineoptions.js";
+import Restaurant from "./components/Restaurant.js";
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
       <FoodOptions></FoodOptions>
       <GroceryOptions></GroceryOptions>
       <DineOptions></DineOptions>
+      <Restaurant></Restaurant>
     </>
   );
 }
