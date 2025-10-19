@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import Restcard from "./Restcard";
+
 function Restaurant() {
   const [restdata, setrestdata] = useState([]);
   useEffect(() => {
@@ -8,13 +10,24 @@ function Restaurant() {
         "https://www.swiggy.com/mapi/restaurants/list/v5?offset=0&is-seo-homepage-enabled=true&lat=26.8373&lng=80.9165&carousel=true&third_party_vendor=1";
       const response = await fetch(proxyserver + Swiggyapi);
       const data = await response.json();
-      setrestdata(data.data.cards[1].card.card.gridElements.infoWithStyle.restaurants);
+      setrestdata(
+        data.data.cards[1].card.card.gridElements.infoWithStyle.restaurants
+      );
     }
     fetchdata();
   }, []);
 
   console.log(restdata);
-  //   return <></>;
+  return (
+    <div className="flex flex-wrap w-[80%] mx-auto mt-20 gap-5">
+      {
+      restdata.map(
+        (restinfo) => 
+          <Restcard key={restinfo.info.id} restinfo={restinfo}></Restcard>
+      )
+      }
+    </div>
+  );
 }
 
 export default Restaurant;
