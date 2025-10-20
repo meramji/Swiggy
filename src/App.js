@@ -1,19 +1,18 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import Header from "./components/Header";
-import FoodOptions from "./components/Foodoptions";
-import GroceryOptions from "../src/components/Groceryoptions.js";
-import DineOptions from "./components/Dineoptions.js";
 import Restaurant from "./components/Restaurant.js";
+import { BrowserRouter, Routes, Route } from "react-router";
+import Home from "./components/Home.js";
 
 function App() {
   return (
     <>
-      <Header></Header>
-      <FoodOptions></FoodOptions>
-      <GroceryOptions></GroceryOptions>
-      <DineOptions></DineOptions>
-      <Restaurant></Restaurant>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Home></Home>}></Route>
+          <Route path="/restaurant" element={<Restaurant></Restaurant>}></Route>
+        </Routes>
+      </BrowserRouter>
     </>
   );
 }
