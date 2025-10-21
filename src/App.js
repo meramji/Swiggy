@@ -3,6 +3,8 @@ import ReactDOM from "react-dom/client";
 import Restaurant from "./components/Restaurant.js";
 import { BrowserRouter, Routes, Route } from "react-router";
 import Home from "./components/Home.js";
+import Restaurantmenu from "./components/Restaurantmenu.js";
+
 
 function App() {
   return (
@@ -11,6 +13,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home></Home>}></Route>
           <Route path="/restaurant" element={<Restaurant></Restaurant>}></Route>
+          <Route path="/city/lucknow/:id" element={<Restaurantmenu></Restaurantmenu>}></Route>
         </Routes>
       </BrowserRouter>
     </>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Restcard from "./Restcard";
+import Shimmer from "./Shimmer";
 
 function Restaurant() {
   const [restdata, setrestdata] = useState([]);
@@ -11,21 +12,24 @@ function Restaurant() {
       const response = await fetch(proxyserver + Swiggyapi);
       const data = await response.json();
       setrestdata(
-        data?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle?.restaurants
+        data?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle
+          ?.restaurants
       );
     }
     fetchdata();
   }, []);
 
   // console.log(restdata);
+  
+  if (restdata.length == 0) {
+    return <Shimmer></Shimmer>;
+  }
+
   return (
     <div className="flex flex-wrap w-[80%] mx-auto mt-20 gap-5">
-      {
-      restdata.map(
-        (restinfo) => 
-          <Restcard key={restinfo?.info?.id} restinfo={restinfo}></Restcard>
-      )
-      }
+      {restdata.map((restinfo) => (
+        <Restcard key={restinfo?.info?.id} restinfo={restinfo}></Restcard>
+      ))}
     </div>
   );
 }
