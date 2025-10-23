@@ -1,11 +1,15 @@
 function Restinfo({ restdata }) {
   return (
     <>
-      <div className="flex justify-between w-full">
+      <div className="flex justify-between w-full mb-2 pb-9 border-b-2 border-gray-300 pt-8 ">
         <div className="w-[70%]">
-          <p>{restdata?.name}</p>
-          <p>{"₹" + restdata?.defaultPrice/100}</p>
-          <span>{restdata?.ratings?.aggregatedRating?.rating}</span>
+          <p className=" text-xl font-semibold mb-1 text-shadow-gray-800">
+            {restdata?.name}
+          </p>
+          <p className="text-xl">{"₹" + restdata?.defaultPrice / 100}</p>
+          <span className="text-green-700 font-bold">
+            {restdata?.ratings?.aggregatedRating?.rating}
+          </span>
           <span>
             {"(" + restdata?.ratings?.aggregatedRating?.ratingCountV2 + ")"}
           </span>
@@ -13,13 +17,13 @@ function Restinfo({ restdata }) {
         </div>
         <div className="w-[20%] relative">
           <img
-            className="w-full h-36 object-cover"
+            className="w-full h-36 object-cover rounded-2xl"
             src={
               "https://media-assets.swiggy.com/swiggy/image/upload/" +
               restdata?.imageId
             }
           />
-          <button className="absolute bottom-0 left-0 text-green-500 px-4 py-2 bg-white">
+          <button className="absolute bottom-1 left-18 rounded-xl text-green-500 px-8 py-2 text-xl font-semibold bg-white border-white shadow-md hover:bg-gray-300 hover:shadow-lg ">
             ADD
           </button>
         </div>

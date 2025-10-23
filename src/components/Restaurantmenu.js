@@ -25,7 +25,7 @@ function Restaurantmenu() {
   }, []);
   console.log(restdata);
   return (
-    <div className="w-[80%] mx-auto">
+    <div className="w-[80%] mx-auto mt-20 ">
       {restdata.map((menuitems) => (
         <MenuCard
           key={menuitems?.card?.card?.title}

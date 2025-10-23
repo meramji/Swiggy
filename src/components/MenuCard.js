@@ -4,7 +4,7 @@ function MenuCard({ menuitems }) {
   if ("categories" in menuitems) {
     return (
       <div className="w-full">
-        <p>{menuitems.title}</p>
+        <p className="text-xl font-serif  font-bold">{menuitems.title}</p>
         <div>
           {menuitems?.categories?.map((items) => (
             <MenuCard key={items?.title} menuitems={items}></MenuCard>
@@ -16,8 +16,8 @@ function MenuCard({ menuitems }) {
 
   return (
     <>
-      <div className="w-full">
-        <p>{menuitems.title}</p>
+      <div className="w-full pt-5">
+        <p className="text-2xl font-serif  font-bold mb-5">{menuitems.title}</p>
         <div>
           {menuitems?.itemCards?.map((items) => (
             <Restinfo
