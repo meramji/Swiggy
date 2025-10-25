@@ -6,12 +6,19 @@ function Restinfo({ restdata }) {
           <p className=" text-xl font-semibold mb-1 text-shadow-gray-800">
             {restdata?.name}
           </p>
-          <p className="text-xl">{"₹" + ("defaultPrice" in restdata?restdata?.defaultPrice/100:restdata.price/100)}</p>
+          <p className="text-xl">
+            {"₹" +
+              ("defaultPrice" in restdata
+                ? restdata?.defaultPrice / 100
+                : restdata.price / 100)}
+          </p>
           <span className="text-green-700 font-bold">
             {restdata?.ratings?.aggregatedRating?.rating}
           </span>
           <span>
-            {"(" + restdata?.ratings?.aggregatedRating?.ratingCountV2 + ")"}
+            {restdata?.ratings?.aggregatedRating?.ratingCountV2
+              ? "(" + restdata.ratings.aggregatedRating.ratingCountV2 + ")"
+              : ""}
           </span>
           <p>{restdata?.description}</p>
         </div>
