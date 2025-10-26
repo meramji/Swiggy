@@ -23,13 +23,16 @@ function Restinfo({ restdata }) {
           <p>{restdata?.description}</p>
         </div>
         <div className="w-[20%] relative">
-          <img
+          {
+            "imageId" in restdata?
+         ( <img
             className="w-full h-36 object-cover rounded-2xl"
             src={
               "https://media-assets.swiggy.com/swiggy/image/upload/" +
               restdata?.imageId
             }
-          />
+          />):null
+}
           <button className="absolute bottom-1 left-18 rounded-xl text-green-500 px-8 py-2 text-xl font-semibold bg-white border-white shadow-md hover:bg-gray-300 hover:shadow-lg ">
             ADD
           </button>

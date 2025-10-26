@@ -5,6 +5,7 @@ import MenuCard from "./MenuCard";
 function Restaurantmenu() {
   let { id } = useParams();
   console.log(id);
+  const [selected, Setselected] = useState(null);
 
   const [restdata, setrestdata] = useState([]);
 
@@ -24,14 +25,36 @@ function Restaurantmenu() {
     fetchdata();
   }, []);
   console.log(restdata);
+
   return (
-    <div className="w-[80%] mx-auto mt-20 ">
-      {restdata.map((menuitems) => (
-        <MenuCard
-          key={menuitems?.card?.card?.title}
-          menuitems={menuitems?.card?.card}
-        ></MenuCard>
-      ))}
+    <div>
+      <div className="w-[80%] mt-11 mb-15 ml-34">
+        <button
+          className={`text-base xl py-2 px-7 mr-3  border-2 rounded-4xl ${
+            selected === "veg" ? "bg-green-500 text-white" : "bg-gray-400"
+          }`}
+          onClick={() => Setselected(selected === "veg" ? "null" : "veg")}
+        >
+          Veg
+        </button>
+        <button
+          className={`text-base py-2 px-3 mr-2 border-2 rounded-4xl  ${
+            selected === "Nonveg" ? "bg-red-700 text-white" : "bg-gray-400"
+          }`}
+          onClick={() => Setselected(selected === "Nonveg" ? "null" : "Nonveg")}
+        >
+          Non-veg
+        </button>
+      </div>
+      <div className="w-[80%] mx-auto mt-20 ">
+        {restdata.map((menuitems) => (
+          <MenuCard
+            key={menuitems?.card?.card?.title}
+            menuitems={menuitems?.card?.card}
+            foodselected={selected}
+          ></MenuCard>
+        ))}
+      </div>
     </div>
   );
 }
