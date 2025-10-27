@@ -16,7 +16,7 @@ function Restaurantmenu() {
       const response = await fetch(proxyserver + Swiggyapi);
       const data = await response.json();
       const tempData =
-        data?.data?.cards[5]?.groupedCard?.cardGroupMap?.REGULAR.cards;
+        data?.data?.cards[5]?.groupedCard?.cardGroupMap?.REGULAR?.cards?? [];
       const filterdata = tempData.filter(
         (items) => "title" in items?.card?.card
       );
