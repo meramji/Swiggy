@@ -33,7 +33,7 @@ function Restaurantmenu() {
           className={`text-base xl py-2 px-7 mr-3  border-2 rounded-4xl ${
             selected === "veg" ? "bg-green-500 text-white" : "bg-gray-400"
           }`}
-          onClick={() => Setselected(selected === "veg" ? "null" : "veg")}
+          onClick={() => Setselected(selected === "veg" ? null : "veg")}
         >
           Veg
         </button>
@@ -41,7 +41,7 @@ function Restaurantmenu() {
           className={`text-base py-2 px-3 mr-2 border-2 rounded-4xl  ${
             selected === "Nonveg" ? "bg-red-700 text-white" : "bg-gray-400"
           }`}
-          onClick={() => Setselected(selected === "Nonveg" ? "null" : "Nonveg")}
+          onClick={() => Setselected(selected === "Nonveg" ? null : "Nonveg")}
         >
           Non-veg
         </button>
