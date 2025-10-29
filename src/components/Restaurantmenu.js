@@ -1,6 +1,7 @@
 import { useParams } from "react-router";
 import { useState, useEffect } from "react";
 import MenuCard from "./MenuCard";
+import { Link } from "react-router";
 
 function Restaurantmenu() {
   let { id } = useParams();
@@ -16,7 +17,7 @@ function Restaurantmenu() {
       const response = await fetch(proxyserver + Swiggyapi);
       const data = await response.json();
       const tempData =
-        data?.data?.cards[5]?.groupedCard?.cardGroupMap?.REGULAR?.cards?? [];
+        data?.data?.cards[5]?.groupedCard?.cardGroupMap?.REGULAR?.cards ?? [];
       const filterdata = tempData.filter(
         (items) => "title" in items?.card?.card
       );
@@ -28,7 +29,15 @@ function Restaurantmenu() {
 
   return (
     <div>
-      <div className="w-[80%] mt-11 mb-15 ml-34">
+      <div className="w-[80%] mx-auto">
+        <p className="text-xl ml-145">MENU</p>
+        <Link to={`/city/lucknow/${id}/search`}>
+          <div className="w-full text-center py-2 bg-gray-200 text-xl rounded-2xl">
+            Search for dishes
+          </div>
+        </Link>
+      </div>
+      <div className="w-[80%] mt-8 mb-4 ml-38">
         <button
           className={`text-base xl py-2 px-7 mr-3  border-2 rounded-4xl ${
             selected === "veg" ? "bg-green-500 text-white" : "bg-gray-400"
@@ -46,7 +55,7 @@ function Restaurantmenu() {
           Non-veg
         </button>
       </div>
-      <div className="w-[80%] mx-auto mt-20 ">
+      <div className="w-[80%] mx-auto mt-3 ">
         {restdata.map((menuitems) => (
           <MenuCard
             key={menuitems?.card?.card?.title}
