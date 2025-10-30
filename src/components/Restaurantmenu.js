@@ -2,6 +2,7 @@ import { useParams } from "react-router";
 import { useState, useEffect } from "react";
 import MenuCard from "./MenuCard";
 import { Link } from "react-router";
+import Shimmerinfo from "./Shimmerinfo.js"
 
 function Restaurantmenu() {
   let { id } = useParams();
@@ -26,6 +27,11 @@ function Restaurantmenu() {
     fetchdata();
   }, []);
   console.log(restdata);
+
+  
+  if (restdata.length == 0) {
+    return <Shimmerinfo></Shimmerinfo>;
+  }
 
   return (
     <div>

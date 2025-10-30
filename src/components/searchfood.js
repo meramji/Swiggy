@@ -33,7 +33,7 @@ function Searchfood() {
         className="w-full pl-10 py-4 text-xl bg-gray-200 rounded-2xl"
         onChange={(e) => setfood(e.target.value)}
       ></input>
-      <div>
+      <div className="text-2xl">
         {restdata.map((fooditems)=>
           <Searchcard
             key={fooditems?.card?.card?.title}
