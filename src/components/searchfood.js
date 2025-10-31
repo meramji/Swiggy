@@ -37,7 +37,7 @@ function Searchfood() {
         {restdata.map((fooditems)=>
           <Searchcard
             key={fooditems?.card?.card?.title}
-            restdata={fooditems?.card?.card}
+            restdata={fooditems?.card?.card}x
             food={food}
           ></Searchcard>)
         }

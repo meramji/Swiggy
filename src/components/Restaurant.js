@@ -11,6 +11,7 @@ function Restaurant() {
         "https://www.swiggy.com/dapi/restaurants/list/v5?offset=0&is-seo-homepage-enabled=true&lat=26.8373&lng=80.9165&carousel=true&third_party_vendor=1";
       const response = await fetch(proxyserver + Swiggyapi);
       const data = await response.json();
+      console.log(data);
       setrestdata(
         data?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle
           ?.restaurants
@@ -19,12 +20,13 @@ function Restaurant() {
     fetchdata();
   }, []);
 
-  // console.log(restdata);
-  
+  console.log(restdata);
+
   if (restdata.length == 0) {
     return <Shimmer></Shimmer>;
   }
 
+  
   return (
     <div className="flex flex-wrap w-[80%] mx-auto mt-20 gap-5">
       {restdata.map((restinfo) => (
