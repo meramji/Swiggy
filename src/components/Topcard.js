@@ -1,4 +1,8 @@
+import { useState } from "react";
+
 function Topcard({ menuitems }) {
+  const [count, setcount] = useState(0);
+
   return (
     <div className="relative w-[356px] h-[402px] rounded-2xl  font-serif overflow-hidden shadow flex-shrink-0">
       <img
@@ -24,9 +28,32 @@ function Topcard({ menuitems }) {
             ? "₹" + menuitems?.dish?.info?.defaultPrice / 100
             : "₹" + menuitems?.dish?.info?.price / 100}
         </span>
-        <button className="absolute bottom-2 right-3 rounded-xl text-green-400 px-8 py-2 text-xl font-semibold bg-white border-white shadow-md hover:bg-gray-300 hover:shadow-lg ">
-          ADD
-        </button>
+        {count === 0 ? (
+          <button
+            className="absolute bottom-2 right-3 rounded-xl text-green-400 px-8 py-2 text-xl font-semibold bg-white border-white shadow-md hover:bg-gray-300 hover:shadow-lg"
+            onClick={() => setcount(1)}
+          >
+            ADD
+          </button>
+        ) : (
+          <div className="absolute bottom-2 right-3 flex items-center gap-3 bg-white rounded-xl px-4 py-2 shadow-md">
+            <button
+              className="text-green-500 text-xl font-semibold px-2"
+              onClick={() => setcount(count - 1)}
+            >
+              -
+            </button>
+            <span className="text-green-700 text-xl font-semibold">
+              {count}
+            </span>
+            <button
+              className="text-green-500 text-xl font-semibold px-2"
+              onClick={() => setcount(count + 1)}
+            >
+              +
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

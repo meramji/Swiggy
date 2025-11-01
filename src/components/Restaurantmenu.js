@@ -35,7 +35,7 @@ function Restaurantmenu() {
 
   return (
     <div>
-      <div className="w-[80%] mx-auto">
+      <div className="w-[80%] mx-auto mt-8">
         <p className="text-xl ml-145">MENU</p>
         <Link to={`/city/lucknow/${id}/search`}>
           <div className="w-full text-center py-2 bg-gray-200 text-xl rounded-2xl">

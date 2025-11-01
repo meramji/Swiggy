@@ -28,7 +28,7 @@ function Restaurant() {
 
   
   return (
-    <div className="flex flex-wrap w-[80%] mx-auto mt-20 gap-5">
+    <div className="flex flex-wrap w-[80%] mx-auto mt-14 gap-5">
       {restdata.map((restinfo) => (
         <Restcard key={restinfo?.info?.id} restinfo={restinfo}></Restcard>
       ))}

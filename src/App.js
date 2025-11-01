@@ -5,6 +5,7 @@ import { BrowserRouter, Routes, Route } from "react-router";
 import Home from "./components/Home.js";
 import Restaurantmenu from "./components/Restaurantmenu.js";
 import Searchfood from "./components/searchfood.js";
+import Secondaryhome from "./components/Secondaryhome.js";
 
 
 function App() {
@@ -13,9 +14,11 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Home></Home>}></Route>
+          <Route element={<Secondaryhome></Secondaryhome>}>
           <Route path="/restaurant" element={<Restaurant></Restaurant>}></Route>
           <Route path="/city/lucknow/:id" element={<Restaurantmenu></Restaurantmenu>}></Route>
           <Route path="/city/lucknow/:id/search" element={<Searchfood></Searchfood>}></Route>
+          </Route>
         </Routes>
       </BrowserRouter>
     </>
