@@ -1,8 +1,26 @@
 import { useState } from "react";
+import { additems, incrementitems, decrementitems } from "../Stored/Cartslicer";
+import { useDispatch } from "react-redux";
 
 function Restinfo({ restdata }) {
   const [count, setcount] = useState(0);
 
+  const dispatch = useDispatch();
+
+  function handleadditems() {
+    setcount(1);
+    dispatch(additems(restdata));
+  }
+
+  function handleincrementitems() {
+    setcount(count + 1);
+    dispatch(incrementitems(restdata));
+  }
+
+  function handledecrementitems() {
+    setcount(count - 1);
+    dispatch(handledecrementitems(restdata));
+  }
   return (
     <>
       <div className="flex justify-between w-full mb-2 pb-9 border-b-2 border-gray-300 pt-8">
@@ -58,7 +76,7 @@ function Restinfo({ restdata }) {
                 {count === 0 ? (
                   <button
                     className="absolute -bottom-4 left-1/2 -translate-x-1/2 rounded-xl text-green-600 px-6 py-1.5 text-xl font-semibold bg-white border border-gray-300 shadow hover:bg-gray-100"
-                    onClick={() => setcount(1)}
+                    onClick={() => handleadditems}
                   >
                     ADD
                   </button>
@@ -66,14 +84,14 @@ function Restinfo({ restdata }) {
                   <div className="flex items-center absolute -bottom-4 left-1/2 -translate-x-1/2 rounded-xl text-green-600 px-4 py-1 bg-white border border-gray-300 shadow">
                     <button
                       className="text-xl font-bold pr-2"
-                      onClick={() => setcount(count - 1)}
+                      onClick={() => handledecrementitems}
                     >
                       -
                     </button>
                     <span className="px-2 text-2xl">{count}</span>
                     <button
                       className="text-xl font-bold pl-2"
-                      onClick={() => setcount(count + 1)}
+                      onClick={() => handleincrementitems}
                     >
                       +
                     </button>
@@ -81,11 +99,11 @@ function Restinfo({ restdata }) {
                 )}
               </>
             ) : (
-              <div className="mt-12 ml-19">
+              <div className="mt-18 ml-19">
                 {count === 0 ? (
                   <button
                     className="rounded-xl text-green-600 px-6 py-1.5 text-xl font-semibold bg-white border border-gray-300 shadow hover:bg-gray-200"
-                    onClick={() => setcount(1)}
+                    onClick={() => handleadditems}
                   >
                     ADD
                   </button>
@@ -93,14 +111,14 @@ function Restinfo({ restdata }) {
                   <div className="flex items-center rounded-xl text-green-600 px-4 py-1 bg-white border border-gray-300 shadow w-26">
                     <button
                       className="text-xl font-bold pr-2"
-                      onClick={() => setcount(count - 1)}
+                      onClick={() => handledecrementitems}
                     >
                       -
                     </button>
                     <span className="px-2 text-2xl ">{count}</span>
                     <button
                       className="text-xl font-bold pl-2"
-                      onClick={() => setcount(count + 1)}
+                      onClick={() => handleincrementitems}
                     >
                       +
                     </button>
