@@ -4,7 +4,7 @@ import Cartreducer from "./Cartslicer";
 const Store=configureStore(
     {
         reducer:{
-            carslice:Cartreducer,
+            cartslice:Cartreducer,
         }
     }
 )

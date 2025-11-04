@@ -6,14 +6,14 @@ import Home from "./components/Home.js";
 import Restaurantmenu from "./components/Restaurantmenu.js";
 import Searchfood from "./components/searchfood.js";
 import Secondaryhome from "./components/Secondaryhome.js";
-import { Store } from "./Stored/Store.js";
+import Store from "./Stored/Store.js";
 import { Provider } from "react-redux";
 
 function App() {
   return (
     <>
-      <Provider>
-        <BrowserRouter store={Store}>
+      <Provider store={Store}>
+        <BrowserRouter>
           <Routes>
             <Route path="/" element={<Home></Home>}></Route>
             <Route element={<Secondaryhome></Secondaryhome>}>
