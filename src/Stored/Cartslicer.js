@@ -34,9 +34,26 @@
 // export default Cart.reducer;
 
 
+
 import { createSlice } from "@reduxjs/toolkit";
 
-const Cart = createSlice({
+const getItemId = (item) => {
+  return (
+    item?.dish?.info?.id ||
+    item?.id ||
+    item?.bannerId ||
+    item?.card?.info?.id ||
+    `${item?.name || item?.title || item?.dish?.info?.name || "unknown"}_${
+      item?.category || "general"
+    }_${item?.defaultPrice ||
+      item?.finalPrice ||
+      item?.price ||
+      item?.dish?.info?.price ||
+      Math.random()}`
+  );
+};
+
+const CartSlice = createSlice({
   name: "cartslice",
   initialState: {
     items: [],
@@ -44,49 +61,34 @@ const Cart = createSlice({
   },
   reducers: {
     additems: (state, action) => {
-      const id = action.payload.dish?.info?.id;
-
-      // check if item already exists
-      const existing = state.items.find(
-        (item) => item.dish?.info?.id === id
-      );
-
+      const id = getItemId(action.payload);
+      const existing = state.items.find((i) => getItemId(i) === id);
       if (existing) {
         existing.quantity += 1;
       } else {
-        state.items.push({ ...action.payload, quantity: 1 });
+        state.items.push({ ...action.payload, quantity: 1, _key: id });
       }
-
       state.count++;
     },
 
     incrementitems: (state, action) => {
-      const id = action.payload.dish?.info?.id;
-      const item = state.items.find(
-        (item) => item.dish?.info?.id === id
-      );
-
-      if (item) {
-        item.quantity += 1;
+      const id = getItemId(action.payload);
+      const found = state.items.find((i) => getItemId(i) === id);
+      if (found) {
+        found.quantity += 1;
         state.count++;
       }
     },
 
     decrementitems: (state, action) => {
-      const id = action.payload.dish?.info?.id;
-      const item = state.items.find(
-        (item) => item.dish?.info?.id === id
-      );
+      const id = getItemId(action.payload);
+      const found = state.items.find((i) => getItemId(i) === id);
+      if (!found) return;
 
-      if (!item) return;
-
-      if (item.quantity > 1) {
-        item.quantity -= 1;
+      if (found.quantity > 1) {
+        found.quantity -= 1;
       } else {
-        // remove item if quantity reaches 0
-        state.items = state.items.filter(
-          (x) => x.dish?.info?.id !== id
-        );
+        state.items = state.items.filter((i) => getItemId(i) !== id);
       }
 
       state.count--;
@@ -94,5 +96,5 @@ const Cart = createSlice({
   },
 });
 
-export const { additems, incrementitems, decrementitems } = Cart.actions;
-export default Cart.reducer;
+export const { additems, incrementitems, decrementitems } = CartSlice.actions;
+export default CartSlice.reducer;

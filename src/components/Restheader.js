@@ -94,6 +94,7 @@ function Restheader() {
             </svg>
           </div>
         </Link>
+        <Link to="/checkout">
         <h1>
           <div className=" flex items-center gap-2">
             Cart {`(${counter})`}
@@ -113,6 +114,7 @@ function Restheader() {
             </svg>
           </div>
         </h1>
+        </Link>
       </div>
     </div>
   );

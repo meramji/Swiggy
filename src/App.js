@@ -8,6 +8,8 @@ import Searchfood from "./components/searchfood.js";
 import Secondaryhome from "./components/Secondaryhome.js";
 import Store from "./Stored/Store.js";
 import { Provider } from "react-redux";
+import Checkout from "./components/Checkout.js";
+
 
 function App() {
   return (
@@ -30,6 +32,7 @@ function App() {
                 element={<Searchfood></Searchfood>}
               ></Route>
             </Route>
+            <Route path="/checkout" element={<Checkout></Checkout>}></Route>
           </Routes>
         </BrowserRouter>
       </Provider>
