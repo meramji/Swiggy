@@ -1,24 +1,23 @@
 import { useState } from "react";
 import { additems, incrementitems, decrementitems } from "../Stored/Cartslicer";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 function Restinfo({ restdata }) {
-  const [count, setcount] = useState(0);
-
   const dispatch = useDispatch();
+  const items = useSelector((state) => state.cartslice.items);
+
+  const element = items.find((item) => item.id === restdata.id);
+  const count = element ? element.quantity : 0;
 
   function handleadditems() {
-    setcount(1);
     dispatch(additems(restdata));
   }
 
   function handleincrementitems() {
-    setcount(count + 1);
     dispatch(incrementitems(restdata));
   }
 
   function handledecrementitems() {
-    setcount(count - 1);
     dispatch(decrementitems(restdata));
   }
 

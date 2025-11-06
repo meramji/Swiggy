@@ -6,7 +6,6 @@ const Checkout = () => {
   const dispatch = useDispatch();
   const cart = useSelector((state) => state.cartslice?.items || []);
 
-  // Universal helper function
   const pick = (obj, keys, fallback = null) => {
     for (const key of keys) {
       const path = key.split(".");
@@ -20,21 +19,13 @@ const Checkout = () => {
     return fallback;
   };
 
-  // Extract name from any structure
   const getName = (item, index) =>
     pick(
       item,
-      [
-        "name", // For carousel
-        "title", // For category titles
-        "card.info.name", // For itemCard structure
-        "card.card.title",
-        "category",
-      ],
+      ["name", "title", "card.info.name", "card.card.title", "category"],
       `Item ${index + 1}`
     );
 
-  // Extract description
   const getDesc = (item) =>
     pick(
       item,
@@ -43,12 +34,10 @@ const Checkout = () => {
     );
 
   const getImage = (item) => {
-    // 🥇 Top Picks / Carousel images — they already contain imageId with full path
     if (item.imageId?.includes("FOOD_CATALOG/IMAGES")) {
       return `https://media-assets.swiggy.com/swiggy/image/upload/${item.imageId}`;
     }
 
-    // 🍱 Other items (category, menu, cards)
     const id = pick(item, [
       "imageId",
       "cloudinaryImageId",
@@ -66,27 +55,22 @@ const Checkout = () => {
     return `https://media-assets.swiggy.com/swiggy/image/upload/${id}`;
   };
 
-  // ✅ Fixed: Extract price from any structure
   const getPrice = (item) => {
     const price = pick(
       item,
       [
-        // 🥇 Top Picks / Carousel
         "finalPrice",
         "defaultPrice",
         "price",
 
-        // 🍱 Category Items
         "info.price",
         "info.defaultPrice",
         "info.finalPrice",
 
-        // 🍔 Dishes inside nested structures
         "dish.info.price",
         "dish.info.defaultPrice",
         "dish.info.finalPrice",
 
-        // 🧾 Cards and Deep Nested Items
         "card.info.price",
         "card.info.defaultPrice",
         "card.info.finalPrice",
@@ -100,7 +84,6 @@ const Checkout = () => {
     return Number(price) || 0;
   };
 
-  // Calculate total
   const total = cart.reduce(
     (acc, item) => acc + (getPrice(item) / 100) * (item.quantity || 1),
     0
@@ -173,7 +156,6 @@ const Checkout = () => {
         })}
       </div>
 
-      {/* Total Section */}
       <div className="mt-8 p-4 bg-gray-50 rounded-2xl shadow">
         <div className="flex justify-between text-lg font-semibold">
           <span>Total:</span>
