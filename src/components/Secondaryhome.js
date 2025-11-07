@@ -1,14 +1,12 @@
-
 import Restheader from "./Restheader";
 import { Outlet } from "react-router";
-function Secondaryhome (){
-
-return (
+function Secondaryhome() {
+  return (
     <>
-    <Restheader></Restheader>
-    <Outlet></Outlet>
+      <Restheader></Restheader>
+      <Outlet></Outlet>
     </>
-)
+  );
 }
 
 export default Secondaryhome;

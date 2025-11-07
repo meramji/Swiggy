@@ -38,7 +38,7 @@ export default function GroceryOptions() {
   };
 
   return (
-    <div className="mt-28 w-[80%] mx-auto">
+    <div className="mt-28 w-[85%] mx-auto">
       <div className="flex justify-between items-center mb-5">
         <h1 className="text-2xl font-semibold font-serif">
           Shop groceries on Instamart
